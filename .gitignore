@@ -68,6 +68,7 @@ best_mt5_strategy.json
 # ── 策略输出（本地研究成果，不上传 GitHub）────────────────────────
 strategies/*.json
 strategies/*.txt
+!strategies/best_BTCUSDT.json
 !strategies/README.md
 !strategies/*.md
 
@@ -90,11 +91,12 @@ train_stderr.log
 logs/
 
 # ── 本地数据缓存（体积大，机器相关）──────────────────────────────
-data/
+data/*
 !data_pipeline/
 data/cache/
 **/kline_cache/
 *.parquet
+!data/BTCUSDT_H1.parquet
 *.hcc
 *.hc
 

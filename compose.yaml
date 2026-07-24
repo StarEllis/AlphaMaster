@@ -1,0 +1,24 @@
+services:
+  alphamaster:
+    build:
+      context: .
+    image: alphamaster:1.2
+    restart: unless-stopped
+    ports:
+      - "${ALPHAMASTER_PORT:-8765}:8765"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      KLINE_CACHE_DIR: /app/data
+    volumes:
+      - alphamaster-data:/app/data
+      - alphamaster-checkpoints:/app/checkpoints
+      - alphamaster-strategies:/app/strategies
+      - alphamaster-logs:/app/logs
+      - alphamaster-runtime:/app/runtime
+
+volumes:
+  alphamaster-data:
+  alphamaster-checkpoints:
+  alphamaster-strategies:
+  alphamaster-logs:
+  alphamaster-runtime:

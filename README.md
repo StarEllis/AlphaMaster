@@ -59,6 +59,8 @@ docker compose up -d --build
 
 数据、训练检查点、策略、日志和界面设置保存在 Docker volumes 中，重建容器不会丢失。查看状态与日志：
 
+仓库内置 `data/BTCUSDT_H1.parquet` 和对应的 `strategies/best_BTCUSDT.json` 作为开箱示例，首次创建 Docker volumes 时会自动带入容器。
+
 ```bash
 docker compose ps
 docker compose logs -f alphamaster

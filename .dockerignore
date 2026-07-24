@@ -17,7 +17,7 @@ web_settings.*.json
 credentials*.json
 secrets
 checkpoints
-data
+data/*
 logs
 tmp
 tmp_downloads
@@ -26,6 +26,7 @@ backtest_output_*
 *.pt
 *.pth
 *.parquet
+!data/BTCUSDT_H1.parquet
 *.zip
 *.log
 training_history*.json

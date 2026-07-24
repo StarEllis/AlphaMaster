@@ -33,6 +33,39 @@ python run_web.py --port 8765
 
 浏览器打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。界面分三步：
 
+### Docker Compose 部署
+
+服务器已安装 Docker 和 Docker Compose 时，可直接构建并启动：
+
+```bash
+git clone https://github.com/StarEllis/AlphaMaster.git
+cd AlphaMaster
+docker compose up -d --build
+```
+
+也可以使用一键构建脚本：
+
+```bash
+chmod +x docker-deploy.sh
+./docker-deploy.sh
+```
+
+浏览器打开 `http://服务器IP:8765`。更新版本时运行：
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+数据、训练检查点、策略、日志和界面设置保存在 Docker volumes 中，重建容器不会丢失。查看状态与日志：
+
+```bash
+docker compose ps
+docker compose logs -f alphamaster
+```
+
+> Linux 容器不支持 Windows 专用的 MetaTrader5 Python 包，因此 Docker 版支持 Parquet 上传、训练、回测及其他可用数据源，但不支持 MT5 终端直连。Web 控制台目前没有登录认证，公网部署时请通过防火墙限制来源，或在前面配置带认证的 HTTPS 反向代理。
+
 | 步骤 | 作用 |
 |------|------|
 | **01 模型训练** | 选 Parquet、开始 / 重新训练、看曲线与日志、导出策略与检查点 |

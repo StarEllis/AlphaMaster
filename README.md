@@ -68,6 +68,8 @@ docker compose logs -f alphamaster
 
 > Linux 容器不支持 Windows 专用的 MetaTrader5 Python 包，因此 Docker 版支持 Parquet 上传、训练、回测及其他可用数据源，但不支持 MT5 终端直连。Web 控制台目前没有登录认证，公网部署时请通过防火墙限制来源，或在前面配置带认证的 HTTPS 反向代理。
 
+Docker 构建默认使用 DaoCloud 的 Docker Hub 镜像，以及阿里云的 Debian、PyPI 和 PyTorch 镜像，无需 VPN。为避免构建过程访问 GitHub，Docker 版不安装可选的 `tvdatafeed`，因此 TradingView 实时数据源不可用；内置 BTC 数据、Parquet 训练和回测不受影响。
+
 | 步骤 | 作用 |
 |------|------|
 | **01 模型训练** | 选 Parquet、开始 / 重新训练、看曲线与日志、导出策略与检查点 |
